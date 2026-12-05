@@ -5,6 +5,6 @@
   "description": "QA fixture repo with intentionally outdated dependencies for Dependabot alerts",
   "dependencies": {
     "lodash": "4.17.15",
-    "minimist": "1.2.0"
+    "minimist": "1.2.8"
   }
 }
