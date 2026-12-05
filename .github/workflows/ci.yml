@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout sanity check
+        run: |
+          echo "CI checks passed for ${GITHUB_REF}"
+          ls -la
+          test -f README.md

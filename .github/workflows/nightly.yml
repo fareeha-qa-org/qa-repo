@@ -1,0 +1,26 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      should_fail:
+        description: 'Force the nightly job to fail (QA fixture)'
+        type: boolean
+        default: false
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nightly health check
+        env:
+          SHOULD_FAIL: ${{ inputs.should_fail }}
+        run: |
+          if [ "$SHOULD_FAIL" = "true" ]; then
+            echo "Forced failure for QA fixture"
+            exit 1
+          fi
+          echo "Nightly health check passed"
