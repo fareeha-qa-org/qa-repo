@@ -1,3 +1,3 @@
 # Intentionally outdated pinned versions so Dependabot alerts appear for QA fixtures.
-django==2.2.0
+django==6.1.3
 requests==2.19.0
